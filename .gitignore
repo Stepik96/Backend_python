@@ -3,3 +3,9 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .ruff_cache/
+
+*.sqlite3
+media/
+sent_emails/
+.env
+venv/

@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Породы собак</title>
+<style>
+body{max-width:920px;margin:5vh auto;padding:1rem;font:18px system-ui;color:#173c36;background:#faf8f2}
+input,button{padding:.7em;border:1px solid #296656;border-radius:.5em;font:inherit}
+input{width:55%}button{background:#296656;color:white}
+section{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:1em}
+figure{margin:1em 0}img{width:100%;height:280px;object-fit:cover;border-radius:1em}
+ol{columns:12em}li{padding:.2em}
+</style>
+<h1>Породы собак</h1>
+<form><label for="q">Введите породы через запятую</label><p>
+<input id="q" name="breeds" placeholder="african, chow, dingo" value="{{ query }}" required>
+<button>Показать</button></p></form>
+{% for error in errors %}<p role="alert">{{ error }}</p>{% endfor %}
+<section>{% for name, url in images %}
+<figure><img src="{{ url }}" alt="{{ name }}"><figcaption>{{ name }}</figcaption></figure>
+{% endfor %}</section>
+<h2>Список пород</h2>
+<ol>{% for number, name in options %}<li value="{{ number }}">{{ name }}</li>{% endfor %}</ol>
+</html>
